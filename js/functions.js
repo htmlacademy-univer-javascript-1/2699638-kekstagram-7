@@ -14,3 +14,21 @@ function isPalindrome(string) {
   return normalizedString === reversedString;
 }
 export { checkStringLength, isPalindrome };
+
+const timeToMinutes = (time) => {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+};
+
+const isMeetingWithinWorkingDay = (
+  workingDayStart,
+  workingDayEnd,
+  meetingStart,
+  meetingDuration
+) => {
+  const start = timeToMinutes(workingDayStart);
+  const end = timeToMinutes(workingDayEnd);
+  const meeting = timeToMinutes(meetingStart);
+
+  return meeting >= start && meeting + meetingDuration <= end;
+};
