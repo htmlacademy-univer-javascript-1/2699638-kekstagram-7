@@ -12,8 +12,6 @@ const createPicture = ({ url, description, likes, comments }) => {
   return pictureElement;
 };
 
-export { createPicture };
-
 const renderPictures = (pictures) => {
   const picturesContainer = document.querySelector('.pictures');
   const fragment = document.createDocumentFragment();
