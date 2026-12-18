@@ -29,6 +29,7 @@ const MAX_HASHTAG_LENGTH = 20;
 const MAX_COMMENT_LENGTH = 140;
 
 let currentScale = MAX_SCALE;
+let previewUrl = null;
 
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -245,6 +246,13 @@ const closeUploadOverlay = () => {
   uploadForm.reset();
   uploadInput.value = '';
 
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  previewImage.src = 'img/upload-default-image.jpg';
+
   resetEditor();
   pristine.reset();
 };
@@ -305,10 +313,28 @@ const onUploadFormSubmit = async (evt) => {
   }
 };
 
+// Предварительный просмотр загруженной фотографии
+
+const loadPreview = () => {
+  const file = uploadInput.files[0];
+
+  if (!file) {
+    return;
+  }
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+
+  previewUrl = URL.createObjectURL(file);
+  previewImage.src = previewUrl;
+};
+
 // Обработчики событий
 
 uploadInput.addEventListener('change', () => {
   if (uploadInput.files.length > 0) {
+    loadPreview();
     resetEditor();
     openUploadOverlay();
   }
